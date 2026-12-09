@@ -96,6 +96,7 @@ button:hover {
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     transition: transform 0.2s;
+    cursor: pointer;
 }
 
 .category-card:hover {
@@ -121,19 +122,26 @@ button:hover {
     margin-bottom: 25px;
 }
 
-
-/* Hiragana section */
-#hiragana-learning {
+/* Shared learning sections */
+.learning-section {
+    display: none;
     text-align: center;
     padding: 60px 20px;
     background-color: #fff0e6;
 }
 
-#hiragana-learning h2 {
+.learning-section h2 {
     margin-bottom: 15px;
 }
 
-.hiragana-container {
+.description {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Character cards */
+.character-container {
     display: flex;
     justify-content: center;
     gap: 20px;
@@ -141,33 +149,28 @@ button:hover {
     margin-top: 30px;
 }
 
-.hiragana-card {
+.character-card {
     background-color: white;
     width: 100px;
     padding: 20px;
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-}
-
-.hiragana-card h3 {
-    font-size: 35px;
-    color: #c83e4d;
-}
-/* Hide learning sections by default */
-#hiragana-learning {
-    display: none;
-}
-
-.hiragana-card {
     cursor: pointer;
+    transition: transform 0.2s;
 }
 
-.hiragana-card:hover {
+.character-card:hover {
     transform: translateY(-5px);
     background-color: #fff0e6;
 }
 
-#character-info {
+.character-card h3 {
+    font-size: 35px;
+    color: #c83e4d;
+}
+
+/* Character information */
+.character-info {
     margin-top: 35px;
     padding: 25px;
     background-color: white;

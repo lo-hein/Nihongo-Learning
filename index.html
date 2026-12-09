@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nihongo Learning</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,6 +19,7 @@
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#hiragana">Hiragana</a></li>
+                <li><a href="#katakana">Katakana</a></li>
                 <li><a href="#vocabulary">Vocabulary</a></li>
                 <li><a href="#kanji">Kanji</a></li>
                 <li><a href="#quiz">Quiz</a></li>
@@ -27,12 +27,10 @@
         </nav>
     </header>
 
-
-    <!-- Homepage -->
     <main>
 
+        <!-- Homepage -->
         <section id="home">
-
             <h2>Welcome to Nihongo Learning!</h2>
 
             <p>
@@ -42,12 +40,10 @@
             </p>
 
             <button>Start Learning</button>
-
         </section>
 
-
+        <!-- Learning categories -->
         <section id="categories">
-
             <h2>What would you like to learn?</h2>
 
             <div class="category-container">
@@ -59,7 +55,7 @@
 
                 <div class="category-card" id="katakana">
                     <h3>ア Katakana</h3>
-                    <p>Discover another essential Japanese alphabet.</p>
+                    <p>Discover another essential Japanese writing system.</p>
                 </div>
 
                 <div class="category-card" id="vocabulary">
@@ -72,57 +68,76 @@
                     <p>Learn Japanese characters and their meanings.</p>
                 </div>
 
+            </div>
+        </section>
 
+        <!-- Hiragana learning section -->
+        <section id="hiragana-learning" class="learning-section">
 
-              
+            <button id="hiragana-back">← Back to Home</button>
 
+            <h2>Learn Hiragana あ</h2>
+
+            <p class="description">
+                Hiragana is one of the three Japanese writing systems.
+                It is mainly used for native Japanese words, grammatical
+                endings and particles. Each character represents a sound.
+            </p>
+
+            <div class="character-container" id="hiragana-container">
+            </div>
+
+            <!-- Character information -->
+            <div class="character-info">
+                <h2 id="hiragana-title">Select a character</h2>
+                <p id="hiragana-pronunciation"></p>
+                <p id="hiragana-example"></p>
             </div>
 
         </section>
-          
-         
-<!-- Hiragana learning section -->
-<section id="hiragana-learning">
-<button id="backButton">← Back to Home</button>
 
-  <h2>Learn Hiragana あ</h2>
+        <!-- Katakana learning section -->
+        <section id="katakana-learning" class="learning-section">
 
-    <p>Start learning the basic Japanese characters!</p>
+            <button id="katakana-back">← Back to Home</button>
 
+            <h2>Learn Katakana ア</h2>
 
+            <p class="description">
+                Katakana is another Japanese writing system.
+                It is commonly used for foreign loanwords, foreign names
+                and sometimes emphasis. Like Hiragana, each character
+                represents a sound.
+            </p>
 
-<div class="hiragana-container" id="hiragana-container">
-</div>
+            <div class="character-container" id="katakana-container">
+            </div>
 
+            <!-- Character information -->
+            <div class="character-info">
+                <h2 id="katakana-title">Select a character</h2>
+                <p id="katakana-pronunciation"></p>
+                <p id="katakana-example"></p>
+            </div>
 
-<!-- Character information -->
-<div id="character-info">
-    <h2 id="character-title">Select a character</h2>
-    <p id="character-pronunciation"></p>
-    <p id="character-example"></p>
-</div>
+        </section>
 
-
-</section>
-
-
-        
-                <section id="quiz">
-                    <h2>Test Your Japanese!</h2>
+        <!-- Quiz section -->
+        <section id="quiz">
+            <h2>Test Your Japanese!</h2>
 
             <p>
-                put your japanese knowlege to test and see how much you have learned so far and how much you still need to learn.
+                Put your Japanese knowledge to the test and see
+                how much you have learned so far!
             </p>
 
             <button>Start Quiz</button>
-
-          </section>
-
+        </section>
 
     </main>
 
+    <script src="script.js"></script>
 
- <script src="script.js"></script>
 </body>
 </html>
-
+s

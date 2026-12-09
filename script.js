@@ -1,34 +1,61 @@
-// Get the sections from HTML
+
+// Get the homepage sections
 const homeSection = document.getElementById("home");
 const categoriesSection = document.getElementById("categories");
+
+// Get the learning sections
 const hiraganaSection = document.getElementById("hiragana-learning");
+const katakanaSection = document.getElementById("katakana-learning");
 
-// Get the Hiragana category card
+// Get the category cards
 const hiraganaCard = document.getElementById("hiragana");
+const katakanaCard = document.getElementById("katakana");
 
-// Get the back button
-const backButton = document.getElementById("backButton");
+// Get the back buttons
+const hiraganaBack = document.getElementById("hiragana-back");
+const katakanaBack = document.getElementById("katakana-back");
 
-// Get the character information elements
-const characterTitle = document.getElementById("character-title");
-const characterPronunciation = document.getElementById("character-pronunciation");
-const characterExample = document.getElementById("character-example");
 
-// Open the Hiragana learning section
-hiraganaCard.addEventListener("click", function () {
+// Function to open a learning section
+function openLearningSection(section) {
+
     homeSection.style.display = "none";
     categoriesSection.style.display = "none";
-    hiraganaSection.style.display = "block";
+
+    hiraganaSection.style.display = "none";
+    katakanaSection.style.display = "none";
+
+    section.style.display = "block";
+}
+
+
+// Open Hiragana
+hiraganaCard.addEventListener("click", function () {
+    openLearningSection(hiraganaSection);
 });
 
-// Return to the homepage
-backButton.addEventListener("click", function () {
+// Open Katakana
+katakanaCard.addEventListener("click", function () {
+    openLearningSection(katakanaSection);
+});
+
+
+// Function to return to the homepage
+function goHome() {
+
     homeSection.style.display = "block";
     categoriesSection.style.display = "block";
-    hiraganaSection.style.display = "none";
-});
 
-// Hiragana character information
+    hiraganaSection.style.display = "none";
+    katakanaSection.style.display = "none";
+}
+
+// Back buttons
+hiraganaBack.addEventListener("click", goHome);
+katakanaBack.addEventListener("click", goHome);
+
+
+// HIRAGANA DATA
 const hiraganaData = {
     "あ": { pronunciation: "a", example: "あめ - rain" },
     "い": { pronunciation: "i", example: "いぬ - dog" },
@@ -87,32 +114,118 @@ const hiraganaData = {
     "ん": { pronunciation: "n", example: "ほん - book" }
 };
 
-// Get the Hiragana container
-const hiraganaContainer = document.getElementById("hiragana-container");
 
-// Create a card for every Hiragana character
-Object.keys(hiraganaData).forEach(function (character) {
+// KATAKANA DATA
+const katakanaData = {
+    "ア": { pronunciation: "a", example: "アイス - ice cream" },
+    "イ": { pronunciation: "i", example: "イタリア - Italy" },
+    "ウ": { pronunciation: "u", example: "ウール - wool" },
+    "エ": { pronunciation: "e", example: "エア - air" },
+    "オ": { pronunciation: "o", example: "オレンジ - orange" },
 
-    const card = document.createElement("div");
+    "カ": { pronunciation: "ka", example: "カメラ - camera" },
+    "キ": { pronunciation: "ki", example: "キウイ - kiwi" },
+    "ク": { pronunciation: "ku", example: "クラス - class" },
+    "ケ": { pronunciation: "ke", example: "ケーキ - cake" },
+    "コ": { pronunciation: "ko", example: "コーヒー - coffee" },
 
-    card.classList.add("hiragana-card");
+    "サ": { pronunciation: "sa", example: "サラダ - salad" },
+    "シ": { pronunciation: "shi", example: "シール - sticker" },
+    "ス": { pronunciation: "su", example: "スープ - soup" },
+    "セ": { pronunciation: "se", example: "セーター - sweater" },
+    "ソ": { pronunciation: "so", example: "ソファ - sofa" },
 
-    card.innerHTML = `<h3>${character}</h3>`;
+    "タ": { pronunciation: "ta", example: "タクシー - taxi" },
+    "チ": { pronunciation: "chi", example: "チーズ - cheese" },
+    "ツ": { pronunciation: "tsu", example: "ツアー - tour" },
+    "テ": { pronunciation: "te", example: "テスト - test" },
+    "ト": { pronunciation: "to", example: "トマト - tomato" },
 
-    // When a character is clicked
-    card.addEventListener("click", function () {
+    "ナ": { pronunciation: "na", example: "ナイフ - knife" },
+    "ニ": { pronunciation: "ni", example: "ニュース - news" },
+    "ヌ": { pronunciation: "nu", example: "ヌードル - noodle" },
+    "ネ": { pronunciation: "ne", example: "ネクタイ - necktie" },
+    "ノ": { pronunciation: "no", example: "ノート - notebook" },
 
-        const information = hiraganaData[character];
+    "ハ": { pronunciation: "ha", example: "ハンバーガー - hamburger" },
+    "ヒ": { pronunciation: "hi", example: "ヒーター - heater" },
+    "フ": { pronunciation: "fu", example: "フォーク - fork" },
+    "ヘ": { pronunciation: "he", example: "ヘルメット - helmet" },
+    "ホ": { pronunciation: "ho", example: "ホテル - hotel" },
 
-        characterTitle.textContent = character;
+    "マ": { pronunciation: "ma", example: "マンガ - manga" },
+    "ミ": { pronunciation: "mi", example: "ミルク - milk" },
+    "ム": { pronunciation: "mu", example: "ムード - mood" },
+    "メ": { pronunciation: "me", example: "メニュー - menu" },
+    "モ": { pronunciation: "mo", example: "モデル - model" },
 
-        characterPronunciation.textContent =
-            "Pronunciation: " + information.pronunciation;
+    "ヤ": { pronunciation: "ya", example: "ヤード - yard" },
+    "ユ": { pronunciation: "yu", example: "ユニット - unit" },
+    "ヨ": { pronunciation: "yo", example: "ヨーグルト - yoghurt" },
 
-        characterExample.textContent =
-            "Example: " + information.example;
+    "ラ": { pronunciation: "ra", example: "ラジオ - radio" },
+    "リ": { pronunciation: "ri", example: "リモコン - remote control" },
+    "ル": { pronunciation: "ru", example: "ルール - rule" },
+    "レ": { pronunciation: "re", example: "レストラン - restaurant" },
+    "ロ": { pronunciation: "ro", example: "ロボット - robot" },
+
+    "ワ": { pronunciation: "wa", example: "ワイン - wine" },
+    "ヲ": { pronunciation: "wo", example: "ヲ - rarely used particle" },
+    "ン": { pronunciation: "n", example: "パン - bread (contains ン)" }
+};
+
+
+// FUNCTION TO CREATE CHARACTER CARDS
+function createCharacterCards(data, containerId, titleId, pronunciationId, exampleId) {
+
+    const container = document.getElementById(containerId);
+    const title = document.getElementById(titleId);
+    const pronunciation = document.getElementById(pronunciationId);
+    const example = document.getElementById(exampleId);
+
+    Object.keys(data).forEach(function (character) {
+
+        // Create a card
+        const card = document.createElement("div");
+
+        card.classList.add("character-card");
+
+        card.innerHTML = `<h3>${character}</h3>`;
+
+        // Make the card clickable
+        card.addEventListener("click", function () {
+
+            const information = data[character];
+
+            title.textContent = character;
+
+            pronunciation.textContent =
+                "Pronunciation: " + information.pronunciation;
+
+            example.textContent =
+                "Example: " + information.example;
+        });
+
+        // Add the card to the page
+        container.appendChild(card);
     });
+}
 
-    // Add the card to the page
-    hiraganaContainer.appendChild(card);
-});
+
+// Create all Hiragana cards
+createCharacterCards(
+    hiraganaData,
+    "hiragana-container",
+    "hiragana-title",
+    "hiragana-pronunciation",
+    "hiragana-example"
+);
+
+// Create all Katakana cards
+createCharacterCards(
+    katakanaData,
+    "katakana-container",
+    "katakana-title",
+    "katakana-pronunciation",
+    "katakana-example"
+);

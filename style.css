@@ -120,3 +120,58 @@ button:hover {
 #quiz p {
     margin-bottom: 25px;
 }
+
+
+/* Hiragana section */
+#hiragana-learning {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #fff0e6;
+}
+
+#hiragana-learning h2 {
+    margin-bottom: 15px;
+}
+
+.hiragana-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.hiragana-card {
+    background-color: white;
+    width: 100px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.hiragana-card h3 {
+    font-size: 35px;
+    color: #c83e4d;
+}
+/* Hide learning sections by default */
+#hiragana-learning {
+    display: none;
+}
+
+.hiragana-card {
+    cursor: pointer;
+}
+
+.hiragana-card:hover {
+    transform: translateY(-5px);
+    background-color: #fff0e6;
+}
+
+#character-info {
+    margin-top: 35px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 15px;
+    display: inline-block;
+    min-width: 250px;
+}

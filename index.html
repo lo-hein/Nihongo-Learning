@@ -131,6 +131,10 @@
 
     </div>
 
+    <button id="vocabulary-practice-btn">
+    Practice Vocabulary
+</button>
+
     <p class="coming-soon">
         More vocabulary packs coming soon!
     </p>
@@ -171,6 +175,44 @@
         <span id="vocabulary-card-number"></span>
         <button id="vocabulary-next">Next</button>
     </div>
+
+</div>
+
+</div> <!-- Close vocabulary-popup -->
+
+<!-- Vocabulary Practice Popup -->
+<div id="vocabulary-practice-popup" hidden>
+
+    <div class="vocabulary-popup-header">
+        <h2>Vocabulary Practice</h2>
+        <button id="vocabulary-practice-close">×</button>
+    </div>
+
+    <p id="vocabulary-practice-question-number"></p>
+
+    <div id="vocabulary-practice-card">
+        <h2 id="vocabulary-practice-english"></h2>
+        <p id="vocabulary-practice-image"></p>
+    </div>
+
+    <p>Type the Japanese word or its romaji pronunciation.</p>
+
+    <input
+        type="text"
+        id="vocabulary-practice-answer"
+        placeholder="Enter your answer..."
+        autocomplete="off"
+    >
+
+    <button id="vocabulary-practice-submit">Submit</button>
+    <button id="vocabulary-practice-next" hidden>Next</button>
+
+    <p id="vocabulary-practice-feedback"></p>
+    <p id="vocabulary-practice-score"></p>
+
+    <button id="vocabulary-practice-restart" hidden>
+        Practice Again
+    </button>
 
 </div>
 

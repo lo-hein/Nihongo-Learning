@@ -492,3 +492,73 @@ body.vocabulary-open::before {
     cursor: not-allowed;
     transform: none;
 }
+
+/* Vocabulary practice popup */
+
+#vocabulary-practice-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+
+    width: 90%;
+    max-width: 450px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+
+    text-align: center;
+}
+
+#vocabulary-practice-popup h2 {
+    color: #c83e4d;
+}
+
+#vocabulary-practice-card {
+    background: #fff5f5;
+    border: 2px solid #c83e4d;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px auto;
+}
+
+#vocabulary-practice-english {
+    font-size: 28px;
+}
+
+#vocabulary-practice-image {
+    font-size: 45px;
+}
+
+#vocabulary-practice-answer {
+    width: 85%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+}
+
+#vocabulary-practice-feedback {
+    font-weight: bold;
+    margin: 15px;
+}
+
+#vocabulary-practice-popup button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#vocabulary-practice-popup button[hidden] {
+    display: none;
+}
+
+#vocabulary-practice-popup button {
+    margin: 5px;
+}

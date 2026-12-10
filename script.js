@@ -814,3 +814,261 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
+
+/* VOCABULARY PRACTICE */
+
+// Get practice elements
+const vocabularyPracticeButton =
+    document.getElementById("vocabulary-practice-btn");
+
+const vocabularyPracticePopup =
+    document.getElementById("vocabulary-practice-popup");
+
+const vocabularyPracticeClose =
+    document.getElementById("vocabulary-practice-close");
+
+const vocabularyPracticeQuestion =
+    document.getElementById("vocabulary-practice-question-number");
+
+const vocabularyPracticeEnglish =
+    document.getElementById("vocabulary-practice-english");
+
+const vocabularyPracticeImage =
+    document.getElementById("vocabulary-practice-image");
+
+const vocabularyPracticeAnswer =
+    document.getElementById("vocabulary-practice-answer");
+
+const vocabularyPracticeSubmit =
+    document.getElementById("vocabulary-practice-submit");
+
+const vocabularyPracticeNext =
+    document.getElementById("vocabulary-practice-next");
+
+const vocabularyPracticeFeedback =
+    document.getElementById("vocabulary-practice-feedback");
+
+const vocabularyPracticeScore =
+    document.getElementById("vocabulary-practice-score");
+
+const vocabularyPracticeRestart =
+    document.getElementById("vocabulary-practice-restart");
+
+// Combine all vocabulary packs
+const allVocabulary = [
+    ...foodVocabulary,
+    ...animalsVocabulary,
+    ...travelVocabulary,
+    ...schoolVocabulary
+];
+
+// Practice variables
+let practiceWords = [];
+let practiceIndex = 0;
+let practiceScore = 0;
+let practiceFinished = false;
+
+// Shuffle vocabulary
+function shuffleVocabulary(words) {
+
+    const shuffled = [...words];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+
+        const randomIndex = Math.floor(Math.random() * (i + 1));
+
+        [shuffled[i], shuffled[randomIndex]] =
+            [shuffled[randomIndex], shuffled[i]];
+    }
+
+    return shuffled;
+}
+
+// Start practice
+function startVocabularyPractice() {
+
+    practiceWords = shuffleVocabulary(allVocabulary);
+
+    practiceIndex = 0;
+    practiceScore = 0;
+    practiceFinished = false;
+
+    vocabularyPracticePopup.hidden = false;
+    document.body.classList.add("vocabulary-open");
+
+    vocabularyPracticeScore.textContent = "";
+
+    vocabularyPracticeRestart.hidden = true;
+
+    vocabularyPracticeSubmit.hidden = false;
+    vocabularyPracticeNext.hidden = true;
+
+    displayVocabularyQuestion();
+}
+
+// Display question
+function displayVocabularyQuestion() {
+
+    const word = practiceWords[practiceIndex];
+
+    vocabularyPracticeQuestion.textContent =
+        `Question ${practiceIndex + 1} / ${practiceWords.length}`;
+
+    vocabularyPracticeEnglish.textContent = word.english;
+    vocabularyPracticeImage.textContent = word.image;
+
+    vocabularyPracticeAnswer.value = "";
+    vocabularyPracticeAnswer.disabled = false;
+
+    vocabularyPracticeFeedback.textContent = "";
+
+    vocabularyPracticeSubmit.hidden = false;
+    vocabularyPracticeNext.hidden = true;
+
+    vocabularyPracticeAnswer.focus();
+
+    vocabularyPracticeAnswer.hidden = false;
+}
+
+// Check answer
+function checkVocabularyAnswer() {
+
+    if (practiceFinished) return;
+
+    const word = practiceWords[practiceIndex];
+
+    const userAnswer = vocabularyPracticeAnswer.value
+        .trim()
+        .toLowerCase();
+
+    const correctRomaji = word.romaji.toLowerCase();
+    const correctJapanese = word.japanese.toLowerCase();
+
+    if (userAnswer === "") {
+        vocabularyPracticeFeedback.textContent =
+            "Please enter an answer first.";
+        return;
+    }
+
+    if (
+        userAnswer === correctRomaji ||
+        userAnswer === correctJapanese
+    ) {
+
+        practiceScore++;
+
+        vocabularyPracticeFeedback.textContent =
+            "Correct! ✓";
+
+    } else {
+
+        vocabularyPracticeFeedback.textContent =
+            `Not quite! The answer is ${word.japanese} (${word.romaji}).`;
+    }
+
+    vocabularyPracticeAnswer.disabled = true;
+
+    vocabularyPracticeSubmit.hidden = true;
+    vocabularyPracticeNext.hidden = false;
+
+    vocabularyPracticeScore.textContent =
+        `Score: ${practiceScore} / ${practiceWords.length}`;
+}
+
+// Next question
+function nextVocabularyQuestion() {
+
+    practiceIndex++;
+
+    if (practiceIndex < practiceWords.length) {
+
+        displayVocabularyQuestion();
+
+    } else {
+
+        finishVocabularyPractice();
+    }
+}
+
+// Finish practice
+function finishVocabularyPractice() {
+
+    practiceFinished = true;
+
+    vocabularyPracticeQuestion.textContent =
+        "Practice Complete!";
+
+    vocabularyPracticeEnglish.textContent =
+        `You scored ${practiceScore} out of ${practiceWords.length}!`;
+
+    vocabularyPracticeImage.textContent = "🎉";
+
+    vocabularyPracticeAnswer.hidden = true;
+    vocabularyPracticeSubmit.hidden = true;
+    vocabularyPracticeNext.hidden = true;
+
+    vocabularyPracticeFeedback.textContent =
+        "Well done! Keep practising your Japanese.";
+
+    vocabularyPracticeScore.textContent =
+        `Final score: ${Math.round(
+            (practiceScore / practiceWords.length) * 100
+        )}%`;
+
+    vocabularyPracticeRestart.hidden = false;
+}
+
+// Close practice
+function closeVocabularyPractice() {
+
+    vocabularyPracticePopup.hidden = true;
+    document.body.classList.remove("vocabulary-open");
+
+    vocabularyPracticeAnswer.hidden = false;
+}
+
+// Event listeners
+vocabularyPracticeButton.addEventListener(
+    "click",
+    startVocabularyPractice
+);
+
+vocabularyPracticeClose.addEventListener(
+    "click",
+    closeVocabularyPractice
+);
+
+vocabularyPracticeSubmit.addEventListener(
+    "click",
+    checkVocabularyAnswer
+);
+
+vocabularyPracticeNext.addEventListener(
+    "click",
+    nextVocabularyQuestion
+);
+
+vocabularyPracticeRestart.addEventListener(
+    "click",
+    startVocabularyPractice
+);
+
+// Allow Enter to submit or move to next question
+vocabularyPracticeAnswer.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        checkVocabularyAnswer();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.key === "Escape" &&
+        !vocabularyPracticePopup.hidden
+    ) {
+        closeVocabularyPractice();
+    }
+});
+
+

@@ -335,3 +335,160 @@ body.practice-open::before {
     text-align: center;
     box-sizing: border-box;
 }
+
+
+/* Vocabulary section */
+.vocabulary-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+/* Vocabulary packs */
+.vocabulary-pack {
+    background-color: white;
+    width: 220px;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.vocabulary-pack:hover {
+    transform: translateY(-5px);
+}
+
+.vocabulary-pack h3 {
+    color: #c83e4d;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.vocabulary-pack p {
+    line-height: 1.5;
+}
+
+/* More packs coming soon */
+.coming-soon {
+    margin-top: 40px;
+    color: #888;
+    font-style: italic;
+}
+
+
+/* Vocabulary popup */
+#vocabulary-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+
+    text-align: center;
+}
+
+.vocabulary-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.vocabulary-popup-header h2 {
+    color: #c83e4d;
+}
+
+#vocabulary-popup-description {
+    margin-bottom: 25px;
+}
+
+#vocabulary-popup #vocabulary-close {
+    padding: 5px 13px;
+    font-size: 22px;
+}
+
+/* Dark background behind popup */
+body.vocabulary-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 999;
+}
+
+/* Vocabulary flashcards */
+
+#vocabulary-flashcard {
+    background: #fff5f5;
+    border: 2px solid #c83e4d;
+    border-radius: 15px;
+    padding: 35px 20px;
+    margin: 20px auto;
+    min-height: 180px;
+    max-width: 400px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#vocabulary-flashcard:hover {
+    transform: scale(1.02);
+}
+
+#vocabulary-card-front,
+#vocabulary-card-back {
+    width: 100%;
+}
+
+#vocabulary-flashcard h2 {
+    color: #c83e4d;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#vocabulary-image {
+    font-size: 45px;
+    margin: 10px;
+}
+
+#vocabulary-flashcard p {
+    margin: 8px 0;
+}
+
+.vocabulary-card-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.vocabulary-card-controls button {
+    padding: 10px 20px;
+}
+
+.vocabulary-card-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}

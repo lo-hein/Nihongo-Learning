@@ -6,14 +6,17 @@ const categoriesSection = document.getElementById("categories");
 // Get the learning sections
 const hiraganaSection = document.getElementById("hiragana-learning");
 const katakanaSection = document.getElementById("katakana-learning");
+const vocabularySection = document.getElementById("vocabulary-learning");
 
 // Get the category cards
 const hiraganaCard = document.getElementById("hiragana");
 const katakanaCard = document.getElementById("katakana");
+const vocabularyCard = document.getElementById("vocabulary");
 
 // Get the navigation links
 const hiraganaLink = document.querySelector('nav a[href="#hiragana"]');
 const katakanaLink = document.querySelector('nav a[href="#katakana"]');
+const vocabularyLink = document.querySelector('nav a[href="#vocabulary"]');
 
 console.log("Hiragana link:", hiraganaLink);
 console.log("Katakana link:", katakanaLink);
@@ -28,6 +31,7 @@ function openLearningSection(section) {
 
     hiraganaSection.style.display = "none";
     katakanaSection.style.display = "none";
+    vocabularySection.style.display = "none";
 
     section.style.display = "block";
 }
@@ -43,6 +47,11 @@ katakanaCard.addEventListener("click", function () {
     openLearningSection(katakanaSection);
 });
 
+// Open Vocabulary
+vocabularyCard.addEventListener("click", function () {
+    openLearningSection(vocabularySection);
+});
+
 // Open Hiragana from navigation
 hiraganaLink.addEventListener("click", function(event) {
     event.preventDefault();
@@ -55,17 +64,22 @@ katakanaLink.addEventListener("click", function(event) {
     openLearningSection(katakanaSection);
 });
 
+// Open Vocabulary from navigation
+vocabularyLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    openLearningSection(vocabularySection);
+});
+
 
 // Function to return to the homepage
 function goHome() {
-
-    
 
     homeSection.style.display = "block";
     categoriesSection.style.display = "block";
 
     hiraganaSection.style.display = "none";
     katakanaSection.style.display = "none";
+    vocabularySection.style.display = "none";
 }
 // Make the Home navigation link work
 const homeLink = document.querySelector('nav a[href="#home"]');
@@ -573,3 +587,230 @@ function setupPractice(data, type) {
 // Initialise both practice sessions
 setupPractice(hiraganaData, "hiragana");
 setupPractice(katakanaData, "katakana");
+
+
+
+// VOCABULARY POPUP
+
+// Get popup elements
+const vocabularyPopup = document.getElementById("vocabulary-popup");
+const vocabularyPopupTitle = document.getElementById("vocabulary-popup-title");
+const vocabularyPopupDescription = document.getElementById("vocabulary-popup-description");
+const vocabularyClose = document.getElementById("vocabulary-close");
+
+const vocabularyFlashcard = document.getElementById("vocabulary-flashcard");
+const vocabularyCardFront = document.getElementById("vocabulary-card-front");
+const vocabularyCardBack = document.getElementById("vocabulary-card-back");
+
+const vocabularyEnglish = document.getElementById("vocabulary-english");
+const vocabularyImage = document.getElementById("vocabulary-image");
+const vocabularyJapanese = document.getElementById("vocabulary-japanese");
+const vocabularyRomaji = document.getElementById("vocabulary-romaji");
+
+const vocabularyPrevious = document.getElementById("vocabulary-previous");
+const vocabularyNext = document.getElementById("vocabulary-next");
+const vocabularyCardNumber = document.getElementById("vocabulary-card-number");
+
+// Get vocabulary packs
+const foodPack = document.getElementById("food-pack");
+const animalsPack = document.getElementById("animals-pack");
+const travelPack = document.getElementById("travel-pack");
+const schoolPack = document.getElementById("school-pack");
+
+// Food vocabulary
+const foodVocabulary = [
+    { english: "Rice", japanese: "ごはん", romaji: "gohan", image: "🍚" },
+    { english: "Water", japanese: "みず", romaji: "mizu", image: "💧" },
+    { english: "Tea", japanese: "おちゃ", romaji: "ocha", image: "🍵" },
+    { english: "Bread", japanese: "パン", romaji: "pan", image: "🍞" },
+    { english: "Egg", japanese: "たまご", romaji: "tamago", image: "🥚" },
+    { english: "Fish", japanese: "さかな", romaji: "sakana", image: "🐟" },
+    { english: "Meat", japanese: "にく", romaji: "niku", image: "🍖" },
+    { english: "Apple", japanese: "りんご", romaji: "ringo", image: "🍎" },
+    { english: "Sushi", japanese: "すし", romaji: "sushi", image: "🍣" },
+    { english: "Ramen", japanese: "ラーメン", romaji: "raamen", image: "🍜" }
+];
+
+
+// Animals vocabulary
+const animalsVocabulary = [
+    { english: "Dog", japanese: "いぬ", romaji: "inu", image: "🐕" },
+    { english: "Cat", japanese: "ねこ", romaji: "neko", image: "🐈" },
+    { english: "Bird", japanese: "とり", romaji: "tori", image: "🐦" },
+    { english: "Fish", japanese: "さかな", romaji: "sakana", image: "🐟" },
+    { english: "Horse", japanese: "うま", romaji: "uma", image: "🐎" },
+    { english: "Cow", japanese: "うし", romaji: "ushi", image: "🐄" },
+    { english: "Pig", japanese: "ぶた", romaji: "buta", image: "🐖" },
+    { english: "Rabbit", japanese: "うさぎ", romaji: "usagi", image: "🐇" },
+    { english: "Elephant", japanese: "ぞう", romaji: "zou", image: "🐘" },
+    { english: "Bear", japanese: "くま", romaji: "kuma", image: "🐻" }
+];
+
+// Travel vocabulary
+const travelVocabulary = [
+    { english: "Train", japanese: "でんしゃ", romaji: "densha", image: "🚆" },
+    { english: "Station", japanese: "えき", romaji: "eki", image: "🚉" },
+    { english: "Airport", japanese: "くうこう", romaji: "kuukou", image: "✈️" },
+    { english: "Airplane", japanese: "ひこうき", romaji: "hikouki", image: "🛫" },
+    { english: "Hotel", japanese: "ホテル", romaji: "hoteru", image: "🏨" },
+    { english: "Ticket", japanese: "きっぷ", romaji: "kippu", image: "🎫" },
+    { english: "Map", japanese: "ちず", romaji: "chizu", image: "🗺️" },
+    { english: "Toilet", japanese: "トイレ", romaji: "toire", image: "🚻" },
+    { english: "Right", japanese: "みぎ", romaji: "migi", image: "➡️" },
+    { english: "Left", japanese: "ひだり", romaji: "hidari", image: "⬅️" }
+];
+
+// School vocabulary
+const schoolVocabulary = [
+    { english: "School", japanese: "がっこう", romaji: "gakkou", image: "🏫" },
+    { english: "Teacher", japanese: "せんせい", romaji: "sensei", image: "👩‍🏫" },
+    { english: "Student", japanese: "がくせい", romaji: "gakusei", image: "🧑‍🎓" },
+    { english: "Book", japanese: "ほん", romaji: "hon", image: "📖" },
+    { english: "Pencil", japanese: "えんぴつ", romaji: "enpitsu", image: "✏️" },
+    { english: "Desk", japanese: "つくえ", romaji: "tsukue", image: "🪑" },
+    { english: "Chair", japanese: "いす", romaji: "isu", image: "💺" },
+    { english: "Classroom", japanese: "きょうしつ", romaji: "kyoushitsu", image: "🏫" },
+    { english: "Homework", japanese: "しゅくだい", romaji: "shukudai", image: "📝" },
+    { english: "Eraser", japanese: "けしゴム", romaji: "keshigomu", image: "🧽" }
+];
+
+
+// Current flashcard information
+let currentVocabulary = [];
+let currentVocabularyIndex = 0;
+let isVocabularyFlipped = false;
+
+// Display the current flashcard
+function displayVocabularyCard() {
+
+    const word = currentVocabulary[currentVocabularyIndex];
+
+    vocabularyEnglish.textContent = word.english;
+    vocabularyImage.textContent = word.image;
+    vocabularyJapanese.textContent = word.japanese;
+    vocabularyRomaji.textContent = word.romaji;
+
+    // Always show the English side first
+    isVocabularyFlipped = false;
+    vocabularyCardFront.hidden = false;
+    vocabularyCardBack.hidden = true;
+
+    // Update card number
+    vocabularyCardNumber.textContent =
+        `${currentVocabularyIndex + 1} / ${currentVocabulary.length}`;
+
+    // Disable buttons at the beginning and end
+    vocabularyPrevious.disabled = currentVocabularyIndex === 0;
+    vocabularyNext.disabled =
+        currentVocabularyIndex === currentVocabulary.length - 1;
+}
+
+// Open a vocabulary pack
+function openVocabularyPack(title, description, words = []) {
+
+    vocabularyPopupTitle.textContent = title;
+    vocabularyPopupDescription.textContent = description;
+
+    currentVocabulary = words;
+    currentVocabularyIndex = 0;
+
+    vocabularyPopup.hidden = false;
+    document.body.classList.add("vocabulary-open");
+
+    if (words.length > 0) {
+
+        vocabularyFlashcard.hidden = false;
+        document.querySelector(".vocabulary-card-controls").hidden = false;
+
+        displayVocabularyCard();
+
+    } else {
+
+        vocabularyFlashcard.hidden = true;
+        document.querySelector(".vocabulary-card-controls").hidden = true;
+
+        vocabularyPopupDescription.textContent =
+            description + " This pack is coming soon!";
+    }
+}
+
+// Flip the flashcard when clicked
+vocabularyFlashcard.addEventListener("click", function() {
+
+    isVocabularyFlipped = !isVocabularyFlipped;
+
+    vocabularyCardFront.hidden = isVocabularyFlipped;
+    vocabularyCardBack.hidden = !isVocabularyFlipped;
+});
+
+// Previous card
+vocabularyPrevious.addEventListener("click", function() {
+
+    if (currentVocabularyIndex > 0) {
+        currentVocabularyIndex--;
+        displayVocabularyCard();
+    }
+});
+
+// Next card
+vocabularyNext.addEventListener("click", function() {
+
+    if (currentVocabularyIndex < currentVocabulary.length - 1) {
+        currentVocabularyIndex++;
+        displayVocabularyCard();
+    }
+});
+
+// Open Food pack
+foodPack.addEventListener("click", function() {
+    openVocabularyPack(
+        "🍜 Food",
+        "Learn the names of common Japanese foods.",
+        foodVocabulary
+    );
+});
+
+
+// Other vocabulary packs
+
+animalsPack.addEventListener("click", function() {
+    openVocabularyPack(
+        "🐈 Animals",
+        "Discover the Japanese names of animals.",
+        animalsVocabulary
+    );
+});
+
+travelPack.addEventListener("click", function() {
+    openVocabularyPack(
+        "🚉 Travel",
+        "Learn useful words for travelling in Japan.",
+        travelVocabulary
+    );
+});
+
+schoolPack.addEventListener("click", function() {
+    openVocabularyPack(
+        "📚 School",
+        "Learn Japanese school-related vocabulary.",
+        schoolVocabulary
+    );
+});
+
+
+// Close popup
+function closeVocabularyPopup() {
+    vocabularyPopup.hidden = true;
+    document.body.classList.remove("vocabulary-open");
+}
+
+vocabularyClose.addEventListener("click", closeVocabularyPopup);
+
+// Escape key closes popup
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape" && !vocabularyPopup.hidden) {
+        closeVocabularyPopup();
+    }
+});
+

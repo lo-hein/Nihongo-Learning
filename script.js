@@ -15,6 +15,9 @@ const katakanaCard = document.getElementById("katakana");
 const hiraganaLink = document.querySelector('nav a[href="#hiragana"]');
 const katakanaLink = document.querySelector('nav a[href="#katakana"]');
 
+console.log("Hiragana link:", hiraganaLink);
+console.log("Katakana link:", katakanaLink);
+
 
 
 // Function to open a learning section

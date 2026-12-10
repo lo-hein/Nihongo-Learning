@@ -11,9 +11,10 @@ const katakanaSection = document.getElementById("katakana-learning");
 const hiraganaCard = document.getElementById("hiragana");
 const katakanaCard = document.getElementById("katakana");
 
-// Get the back buttons
-const hiraganaBack = document.getElementById("hiragana-back");
-const katakanaBack = document.getElementById("katakana-back");
+// Get the navigation links
+const hiraganaLink = document.querySelector('nav a[href="#hiragana"]');
+const katakanaLink = document.querySelector('nav a[href="#katakana"]');
+
 
 
 // Function to open a learning section
@@ -39,9 +40,23 @@ katakanaCard.addEventListener("click", function () {
     openLearningSection(katakanaSection);
 });
 
+// Open Hiragana from navigation
+hiraganaLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    openLearningSection(hiraganaSection);
+});
+
+// Open Katakana from navigation
+katakanaLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    openLearningSection(katakanaSection);
+});
+
 
 // Function to return to the homepage
 function goHome() {
+
+    
 
     homeSection.style.display = "block";
     categoriesSection.style.display = "block";
@@ -49,10 +64,13 @@ function goHome() {
     hiraganaSection.style.display = "none";
     katakanaSection.style.display = "none";
 }
+// Make the Home navigation link work
+const homeLink = document.querySelector('nav a[href="#home"]');
 
-// Back buttons
-hiraganaBack.addEventListener("click", goHome);
-katakanaBack.addEventListener("click", goHome);
+homeLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    goHome();
+});
 
 
 // HIRAGANA DATA
@@ -111,7 +129,39 @@ const hiraganaData = {
 
     "わ": { pronunciation: "wa", example: "わに - crocodile" },
     "を": { pronunciation: "wo", example: "を - object particle" },
-    "ん": { pronunciation: "n", example: "ほん - book" }
+    "ん": { pronunciation: "n", example: "ほん - book" },
+
+        // Dakuten (Tenten)
+    "が": { pronunciation: "ga", example: "がくせい - student" },
+    "ぎ": { pronunciation: "gi", example: "ぎんこう - bank" },
+    "ぐ": { pronunciation: "gu", example: "ぐんて - gloves" },
+    "げ": { pronunciation: "ge", example: "げんき - healthy" },
+    "ご": { pronunciation: "go", example: "ごはん - rice" },
+
+    "ざ": { pronunciation: "za", example: "ざっし - magazine" },
+    "じ": { pronunciation: "ji", example: "じかん - time" },
+    "ず": { pronunciation: "zu", example: "みず - water" },
+    "ぜ": { pronunciation: "ze", example: "ぜんぶ - everything" },
+    "ぞ": { pronunciation: "zo", example: "ぞう - elephant" },
+
+    "だ": { pronunciation: "da", example: "だいがく - university" },
+    "ぢ": { pronunciation: "dji", example: "rarely used sound" },
+    "づ": { pronunciation: "dzu", example: "rarely used sound" },
+    "で": { pronunciation: "de", example: "でんわ - telephone" },
+    "ど": { pronunciation: "do", example: "どようび - Saturday" },
+
+    "ば": { pronunciation: "ba", example: "ばんごはん - dinner" },
+    "び": { pronunciation: "bi", example: "びょういん - hospital" },
+    "ぶ": { pronunciation: "bu", example: "ぶた - pig" },
+    "べ": { pronunciation: "be", example: "べんとう - lunchbox" },
+    "ぼ": { pronunciation: "bo", example: "ぼうし - hat" },
+
+    // Handakuten (Maru)
+    "ぱ": { pronunciation: "pa", example: "ぱん - bread (informal spelling)" },
+    "ぴ": { pronunciation: "pi", example: "ぴあの - piano" },
+    "ぷ": { pronunciation: "pu", example: "ぷりん - pudding" },
+    "ぺ": { pronunciation: "pe", example: "ぺん - pen" },
+    "ぽ": { pronunciation: "po", example: "ぽすと - postbox" }
 };
 
 
@@ -171,61 +221,352 @@ const katakanaData = {
 
     "ワ": { pronunciation: "wa", example: "ワイン - wine" },
     "ヲ": { pronunciation: "wo", example: "ヲ - rarely used particle" },
-    "ン": { pronunciation: "n", example: "パン - bread (contains ン)" }
+    "ン": { pronunciation: "n", example: "パン - bread (contains ン)" },
+
+        // Dakuten (Tenten)
+    "ガ": { pronunciation: "ga", example: "ガラス - glass" },
+    "ギ": { pronunciation: "gi", example: "ギター - guitar" },
+    "グ": { pronunciation: "gu", example: "グラス - glass" },
+    "ゲ": { pronunciation: "ge", example: "ゲーム - game" },
+    "ゴ": { pronunciation: "go", example: "ゴルフ - golf" },
+
+    "ザ": { pronunciation: "za", example: "ザーザー - pouring rain" },
+    "ジ": { pronunciation: "ji", example: "ジュース - juice (starts with ジュ)" },
+    "ズ": { pronunciation: "zu", example: "チーズ - cheese" },
+    "ゼ": { pronunciation: "ze", example: "ゼロ - zero" },
+    "ゾ": { pronunciation: "zo", example: "ゾウ - elephant" },
+
+    "ダ": { pronunciation: "da", example: "ダンス - dance" },
+    "ヂ": { pronunciation: "dji", example: "rarely used sound" },
+    "ヅ": { pronunciation: "dzu", example: "rarely used sound" },
+    "デ": { pronunciation: "de", example: "デザイン - design" },
+    "ド": { pronunciation: "do", example: "ドア - door" },
+
+    "バ": { pronunciation: "ba", example: "バス - bus" },
+    "ビ": { pronunciation: "bi", example: "ビール - beer" },
+    "ブ": { pronunciation: "bu", example: "ブーツ - boots" },
+    "ベ": { pronunciation: "be", example: "ベッド - bed" },
+    "ボ": { pronunciation: "bo", example: "ボール - ball" },
+
+    // Handakuten (Maru)
+    "パ": { pronunciation: "pa", example: "パン - bread" },
+    "ピ": { pronunciation: "pi", example: "ピアノ - piano" },
+    "プ": { pronunciation: "pu", example: "プール - swimming pool" },
+    "ペ": { pronunciation: "pe", example: "ペン - pen" },
+    "ポ": { pronunciation: "po", example: "ポスト - postbox" }
 };
 
 
 // FUNCTION TO CREATE CHARACTER CARDS
-function createCharacterCards(data, containerId, titleId, pronunciationId, exampleId) {
+
+function createCharacterCards(data, containerId) {
 
     const container = document.getElementById(containerId);
-    const title = document.getElementById(titleId);
-    const pronunciation = document.getElementById(pronunciationId);
-    const example = document.getElementById(exampleId);
 
-    Object.keys(data).forEach(function (character) {
+    // Detect whether we are using Hiragana or Katakana
+    const isHiragana = containerId === "hiragana-container";
 
-        // Create a card
-        const card = document.createElement("div");
+    // Organise characters into groups
+    const groups = isHiragana ? {
+        "Vowels": ["あ", "い", "う", "え", "お"],
+        "K group": ["か", "き", "く", "け", "こ"],
+        "G group (Dakuten)": ["が", "ぎ", "ぐ", "げ", "ご"],
+        "S group": ["さ", "し", "す", "せ", "そ"],
+        "Z group (Dakuten)": ["ざ", "じ", "ず", "ぜ", "ぞ"],
+        "T group": ["た", "ち", "つ", "て", "と"],
+        "D group (Dakuten)": ["だ", "ぢ", "づ", "で", "ど"],
+        "N group": ["な", "に", "ぬ", "ね", "の"],
+        "H group": ["は", "ひ", "ふ", "へ", "ほ"],
+        "B group (Dakuten)": ["ば", "び", "ぶ", "べ", "ぼ"],
+        "P group (Handakuten)": ["ぱ", "ぴ", "ぷ", "ぺ", "ぽ"],
+        "M group": ["ま", "み", "む", "め", "も"],
+        "Y group": ["や", "ゆ", "よ"],
+        "R group": ["ら", "り", "る", "れ", "ろ"],
+        "W group": ["わ", "を", "ん"]
+    } : {
+        "Vowels": ["ア", "イ", "ウ", "エ", "オ"],
+        "K group": ["カ", "キ", "ク", "ケ", "コ"],
+        "G group (Dakuten)": ["ガ", "ギ", "グ", "ゲ", "ゴ"],
+        "S group": ["サ", "シ", "ス", "セ", "ソ"],
+        "Z group (Dakuten)": ["ザ", "ジ", "ズ", "ゼ", "ゾ"],
+        "T group": ["タ", "チ", "ツ", "テ", "ト"],
+        "D group (Dakuten)": ["ダ", "ヂ", "ヅ", "デ", "ド"],
+        "N group": ["ナ", "ニ", "ヌ", "ネ", "ノ"],
+        "H group": ["ハ", "ヒ", "フ", "ヘ", "ホ"],
+        "B group (Dakuten)": ["バ", "ビ", "ブ", "ベ", "ボ"],
+        "P group (Handakuten)": ["パ", "ピ", "プ", "ペ", "ポ"],
+        "M group": ["マ", "ミ", "ム", "メ", "モ"],
+        "Y group": ["ヤ", "ユ", "ヨ"],
+        "R group": ["ラ", "リ", "ル", "レ", "ロ"],
+        "W group": ["ワ", "ヲ", "ン"]
+    };
 
-        card.classList.add("character-card");
+    Object.keys(groups).forEach(function(groupName) {
 
-        card.innerHTML = `<h3>${character}</h3>`;
+        const heading = document.createElement("h3");
+        heading.classList.add("character-group-title");
+        heading.textContent = groupName;
 
-        // Make the card clickable
-        card.addEventListener("click", function () {
+        container.appendChild(heading);
+
+        const row = document.createElement("div");
+        row.classList.add("character-row");
+
+        groups[groupName].forEach(function(character) {
 
             const information = data[character];
 
-            title.textContent = character;
+            if (!information) return;
 
-            pronunciation.textContent =
-                "Pronunciation: " + information.pronunciation;
+            const card = document.createElement("div");
+            card.classList.add("character-card");
 
-            example.textContent =
-                "Example: " + information.example;
+            card.innerHTML = `
+                <div class="character-card-inner">
+                    <div class="character-card-front">
+                        <h3>${character}</h3>
+                    </div>
+                    <div class="character-card-back">
+                        <h3>${character}</h3>
+                        <p>Pronunciation: ${information.pronunciation}</p>
+                        <p>Example: ${information.example}</p>
+                    </div>
+                </div>
+            `;
+
+            function flipCard() {
+                card.classList.toggle("is-flipped");
+            }
+
+            card.addEventListener("click", flipCard);
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("role", "button");
+
+            card.addEventListener("keydown", function(event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    flipCard();
+                }
+            });
+
+            row.appendChild(card);
         });
 
-        // Add the card to the page
-        container.appendChild(card);
+        container.appendChild(row);
     });
 }
+
+
 
 
 // Create all Hiragana cards
 createCharacterCards(
     hiraganaData,
-    "hiragana-container",
-    "hiragana-title",
-    "hiragana-pronunciation",
-    "hiragana-example"
+    "hiragana-container"
 );
 
 // Create all Katakana cards
 createCharacterCards(
     katakanaData,
-    "katakana-container",
-    "katakana-title",
-    "katakana-pronunciation",
-    "katakana-example"
+    "katakana-container"
 );
+
+// Set up Hiragana and Katakana practice
+function setupPractice(data, type) {
+
+    // Get the HTML elements
+    const startButton = document.getElementById(`${type}-practice-btn`);
+    const practiceArea = document.getElementById(`${type}-practice`);
+    const characterContainer = document.getElementById(`${type}-container`);
+
+    const closeButton = document.getElementById(`${type}-close`);
+    const questionNumber = document.getElementById(`${type}-question-number`);
+
+    const card = document.getElementById(`${type}-practice-card`);
+    const characterDisplay = document.getElementById(`${type}-practice-character`);
+    const correctAnswerDisplay = document.getElementById(`${type}-correct-answer`);
+    const resultDisplay = document.getElementById(`${type}-result`);
+
+    const answerInput = document.getElementById(`${type}-answer`);
+    const submitButton = document.getElementById(`${type}-submit`);
+    const nextButton = document.getElementById(`${type}-next`);
+
+    const feedback = document.getElementById(`${type}-feedback`);
+    const scoreDisplay = document.getElementById(`${type}-score`);
+
+    // Practice variables
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let finished = false;
+
+    // Randomise the characters
+    function shuffleArray(array) {
+        const shuffled = [...array];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        return shuffled;
+    }
+
+    // Start a practice session
+    function startPractice() {
+
+        questions = shuffleArray(Object.keys(data)).slice(0, 30);
+
+        currentIndex = 0;
+        score = 0;
+        finished = false;
+
+        practiceArea.hidden = false;
+        document.body.classList.add("practice-open");
+
+        characterContainer.style.display = "none";
+
+        card.style.display = "block";
+        answerInput.style.display = "block";
+        submitButton.style.display = "inline-block";
+
+        nextButton.textContent = "Next Character";
+        nextButton.hidden = true;
+
+        showQuestion();
+    }
+
+    // Display the current question
+    function showQuestion() {
+
+        const character = questions[currentIndex];
+
+        questionNumber.textContent = `Question ${currentIndex + 1} of 30`;
+
+        characterDisplay.textContent = character;
+
+        correctAnswerDisplay.textContent = "";
+        resultDisplay.textContent = "";
+
+        answerInput.value = "";
+        feedback.textContent = "";
+
+        scoreDisplay.textContent = `Score: ${score}`;
+
+        card.classList.remove("is-flipped");
+
+        submitButton.hidden = false;
+        nextButton.hidden = true;
+
+        answerInput.focus();
+    }
+
+    // Check the user's answer
+    function checkAnswer() {
+
+        if (finished || !nextButton.hidden) {
+            return;
+        }
+
+        const userAnswer = answerInput.value.trim().toLowerCase();
+
+        if (userAnswer === "") {
+            feedback.textContent = "Please enter an answer!";
+            return;
+        }
+
+        const character = questions[currentIndex];
+        const correctAnswer = data[character].pronunciation.toLowerCase();
+
+        const isCorrect = userAnswer === correctAnswer;
+
+        if (isCorrect) {
+            score++;
+            resultDisplay.textContent = "Correct!";
+        } else {
+            resultDisplay.textContent = "Not quite!";
+        }
+
+        correctAnswerDisplay.textContent = correctAnswer;
+
+        feedback.textContent = isCorrect
+            ? "Well done!"
+            : `Your answer: ${userAnswer}`;
+
+        scoreDisplay.textContent = `Score: ${score}`;
+
+        card.classList.add("is-flipped");
+
+        submitButton.hidden = true;
+        nextButton.hidden = false;
+    }
+
+    // Move to the next question
+    function nextQuestion() {
+
+        if (finished) {
+            startPractice();
+            return;
+        }
+
+        if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            showQuestion();
+        } else {
+            finishPractice();
+        }
+    }
+
+    // Finish the practice session
+    function finishPractice() {
+
+        finished = true;
+
+        questionNumber.textContent = "Practice Complete!";
+
+        card.style.display = "none";
+        answerInput.style.display = "none";
+        submitButton.style.display = "none";
+
+        feedback.textContent = `You scored ${score} out of 30!`;
+
+        scoreDisplay.textContent =
+            `Final result: ${Math.round((score / 30) * 100)}%`;
+
+        nextButton.textContent = "Practice Again";
+        nextButton.hidden = false;
+    }
+
+    // Close the popup
+    function closePractice() {
+
+        practiceArea.hidden = true;
+        document.body.classList.remove("practice-open");
+
+        characterContainer.style.display = "";
+    }
+
+    // Button events
+    startButton.addEventListener("click", startPractice);
+    closeButton.addEventListener("click", closePractice);
+    submitButton.addEventListener("click", checkAnswer);
+    nextButton.addEventListener("click", nextQuestion);
+
+    // Allow Enter to submit an answer
+    answerInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            checkAnswer();
+        }
+    });
+
+    // Allow Escape to close the popup
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape" && !practiceArea.hidden) {
+            closePractice();
+        }
+    });
+}
+
+// Initialise both practice sessions
+setupPractice(hiraganaData, "hiragana");
+setupPractice(katakanaData, "katakana");

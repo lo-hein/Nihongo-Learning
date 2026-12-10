@@ -74,7 +74,6 @@
         <!-- Hiragana learning section -->
         <section id="hiragana-learning" class="learning-section">
 
-            <button id="hiragana-back">← Back to Home</button>
 
             <h2>Learn Hiragana あ</h2>
 
@@ -84,14 +83,11 @@
                 endings and particles. Each character represents a sound.
             </p>
 
-            <div class="character-container" id="hiragana-container">
-            </div>
+            <button id="hiragana-practice-btn">Start Practice</button>
 
-            <!-- Character information -->
-            <div class="character-info">
-                <h2 id="hiragana-title">Select a character</h2>
-                <p id="hiragana-pronunciation"></p>
-                <p id="hiragana-example"></p>
+
+
+            <div class="character-container" id="hiragana-container">
             </div>
 
         </section>
@@ -99,7 +95,6 @@
         <!-- Katakana learning section -->
         <section id="katakana-learning" class="learning-section">
 
-            <button id="katakana-back">← Back to Home</button>
 
             <h2>Learn Katakana ア</h2>
 
@@ -110,17 +105,76 @@
                 represents a sound.
             </p>
 
+            <button id="katakana-practice-btn">Start Practice</button>
+
             <div class="character-container" id="katakana-container">
             </div>
 
-            <!-- Character information -->
-            <div class="character-info">
-                <h2 id="katakana-title">Select a character</h2>
-                <p id="katakana-pronunciation"></p>
-                <p id="katakana-example"></p>
-            </div>
-
         </section>
+
+        <div id="hiragana-practice" hidden>
+   <div class="practice-header">
+    <h2>Hiragana Practice</h2>
+    <button id="hiragana-close" class="close-practice">×</button>
+</div>
+    <p id="hiragana-question-number"></p>
+
+<div id="hiragana-practice-card" class="practice-card">
+    <div class="practice-card-inner">
+
+        <div class="practice-card-front">
+            <h1 id="hiragana-practice-character"></h1>
+        </div>
+
+        <div class="practice-card-back">
+            <h2 id="hiragana-correct-answer"></h2>
+            <p id="hiragana-result"></p>
+        </div>
+
+    </div>
+</div>
+
+    <input type="text" id="hiragana-answer"
+        placeholder="Type pronunciation..." autocomplete="off">
+
+    <button id="hiragana-submit">Submit</button>
+    <button id="hiragana-next" hidden>Next Character</button>
+
+    <p id="hiragana-feedback"></p>
+    <p id="hiragana-score"></p>
+</div>
+
+<div id="katakana-practice" hidden>
+    <div class="practice-header">
+    <h2>Katakana Practice</h2>
+    <button id="katakana-close" class="close-practice">×</button>
+</div>
+    <p id="katakana-question-number"></p>
+
+<div id="katakana-practice-card" class="practice-card">
+    <div class="practice-card-inner">
+
+        <div class="practice-card-front">
+            <h1 id="katakana-practice-character"></h1>
+        </div>
+
+        <div class="practice-card-back">
+            <h2 id="katakana-correct-answer"></h2>
+            <p id="katakana-result"></p>
+        </div>
+
+    </div>
+</div>
+
+    <input type="text" id="katakana-answer"
+        placeholder="Type pronunciation..." autocomplete="off">
+
+    <button id="katakana-submit">Submit</button>
+    <button id="katakana-next" hidden>Next Character</button>
+
+    <p id="katakana-feedback"></p>
+    <p id="katakana-score"></p>
+</div>
 
         <!-- Quiz section -->
         <section id="quiz">
@@ -140,4 +194,3 @@
 
 </body>
 </html>
-s

@@ -562,3 +562,39 @@ body.vocabulary-open::before {
 #vocabulary-practice-popup button {
     margin: 5px;
 }
+
+
+/* Kanji level selection */
+
+.kanji-level-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.kanji-level {
+    background: #fff5f5;
+    border: 2px solid #c83e4d;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.kanji-level:hover {
+    transform: translateY(-5px);
+    background: #ffe6e8;
+}
+
+.kanji-level h3 {
+    color: #c83e4d;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.kanji-level p {
+    margin: 0;
+}

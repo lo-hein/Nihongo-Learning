@@ -7,16 +7,19 @@ const categoriesSection = document.getElementById("categories");
 const hiraganaSection = document.getElementById("hiragana-learning");
 const katakanaSection = document.getElementById("katakana-learning");
 const vocabularySection = document.getElementById("vocabulary-learning");
+const kanjiSection = document.getElementById("kanji-learning");
 
 // Get the category cards
 const hiraganaCard = document.getElementById("hiragana");
 const katakanaCard = document.getElementById("katakana");
 const vocabularyCard = document.getElementById("vocabulary");
+const kanjiCard = document.getElementById("kanji");
 
 // Get the navigation links
 const hiraganaLink = document.querySelector('nav a[href="#hiragana"]');
 const katakanaLink = document.querySelector('nav a[href="#katakana"]');
 const vocabularyLink = document.querySelector('nav a[href="#vocabulary"]');
+const kanjiLink = document.querySelector('nav a[href="#kanji"]');
 
 console.log("Hiragana link:", hiraganaLink);
 console.log("Katakana link:", katakanaLink);
@@ -32,6 +35,7 @@ function openLearningSection(section) {
     hiraganaSection.style.display = "none";
     katakanaSection.style.display = "none";
     vocabularySection.style.display = "none";
+    kanjiSection.style.display = "none";
 
     section.style.display = "block";
 }
@@ -52,6 +56,11 @@ vocabularyCard.addEventListener("click", function () {
     openLearningSection(vocabularySection);
 });
 
+// Open Kanji
+kanjiCard.addEventListener("click", function () {
+    openLearningSection(kanjiSection);
+});
+
 // Open Hiragana from navigation
 hiraganaLink.addEventListener("click", function(event) {
     event.preventDefault();
@@ -70,6 +79,12 @@ vocabularyLink.addEventListener("click", function(event) {
     openLearningSection(vocabularySection);
 });
 
+// Open Kanji from navigation
+kanjiLink.addEventListener("click", function(event) {
+    event.preventDefault();
+    openLearningSection(kanjiSection);
+});
+
 
 // Function to return to the homepage
 function goHome() {
@@ -80,6 +95,7 @@ function goHome() {
     hiraganaSection.style.display = "none";
     katakanaSection.style.display = "none";
     vocabularySection.style.display = "none";
+    kanjiSection.style.display = "none";
 }
 // Make the Home navigation link work
 const homeLink = document.querySelector('nav a[href="#home"]');
@@ -616,6 +632,7 @@ const foodPack = document.getElementById("food-pack");
 const animalsPack = document.getElementById("animals-pack");
 const travelPack = document.getElementById("travel-pack");
 const schoolPack = document.getElementById("school-pack");
+const phrasesPack = document.getElementById("phrases-pack");
 
 // Food vocabulary
 const foodVocabulary = [
@@ -672,6 +689,19 @@ const schoolVocabulary = [
     { english: "Classroom", japanese: "きょうしつ", romaji: "kyoushitsu", image: "🏫" },
     { english: "Homework", japanese: "しゅくだい", romaji: "shukudai", image: "📝" },
     { english: "Eraser", japanese: "けしゴム", romaji: "keshigomu", image: "🧽" }
+];
+
+const phrasesVocabulary = [
+    { english: "Good morning", japanese: "おはようございます", romaji: "ohayou gozaimasu", image: "🌅" },
+    { english: "Hello", japanese: "こんにちは", romaji: "konnichiwa", image: "👋" },
+    { english: "Good evening", japanese: "こんばんは", romaji: "konbanwa", image: "🌙" },
+    { english: "Thank you", japanese: "ありがとう", romaji: "arigatou", image: "🙏" },
+    { english: "Thank you (polite)", japanese: "ありがとうございます", romaji: "arigatou gozaimasu", image: "🙇" },
+    { english: "Amazing! / Wow!", japanese: "すごい", romaji: "sugoi", image: "✨" },
+    { english: "Excuse me / Sorry", japanese: "すみません", romaji: "sumimasen", image: "🙋" },
+    { english: "Please", japanese: "おねがいします", romaji: "onegaishimasu", image: "🙏" },
+    { english: "It's okay", japanese: "だいじょうぶ", romaji: "daijoubu", image: "👌" },
+    { english: "How much is it?", japanese: "いくらですか", romaji: "ikura desu ka", image: "💴" }
 ];
 
 
@@ -797,6 +827,16 @@ schoolPack.addEventListener("click", function() {
     );
 });
 
+phrasesPack.addEventListener("click", function() {
+    openVocabularyPack(
+        "💬 Common Phrases",
+        "Learn useful everyday Japanese expressions.",
+        phrasesVocabulary
+    );
+});
+
+
+
 
 // Close popup
 function closeVocabularyPopup() {
@@ -859,7 +899,8 @@ const allVocabulary = [
     ...foodVocabulary,
     ...animalsVocabulary,
     ...travelVocabulary,
-    ...schoolVocabulary
+    ...schoolVocabulary,
+    ...phrasesVocabulary
 ];
 
 // Practice variables

@@ -1,4 +1,12 @@
 
+/*
+Kanji stroke path data adapted from KanjiVG.
+Original project: https://kanjivg.tagaini.net/
+Copyright Ulrich Apel and contributors.
+Licensed under Creative Commons Attribution-ShareAlike 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+*/
+
 // Get the homepage sections
 const homeSection = document.getElementById("home");
 const categoriesSection = document.getElementById("categories");
@@ -8,6 +16,15 @@ const hiraganaSection = document.getElementById("hiragana-learning");
 const katakanaSection = document.getElementById("katakana-learning");
 const vocabularySection = document.getElementById("vocabulary-learning");
 const kanjiSection = document.getElementById("kanji-learning");
+
+// Get the Kanji lesson elements
+const n5Level = document.getElementById("n5-level");
+const n5Lessons = document.getElementById("n5-lessons");
+const n5Lesson1 = document.getElementById("n5-lesson-1");
+
+// Get the Kanji popup elements
+const kanjiPopup = document.getElementById("kanji-popup");
+const kanjiClose = document.getElementById("kanji-close");
 
 // Get the category cards
 const hiraganaCard = document.getElementById("hiragana");
@@ -83,6 +100,293 @@ vocabularyLink.addEventListener("click", function(event) {
 kanjiLink.addEventListener("click", function(event) {
     event.preventDefault();
     openLearningSection(kanjiSection);
+});
+
+// Show N5 lessons
+n5Level.addEventListener("click", function () {
+    n5Lessons.hidden = false;
+});
+
+// Open N5 Lesson 1
+n5Lesson1.addEventListener("click", function () {
+    currentKanjiIndex = 0;
+    updateKanji();
+
+    kanjiPopup.hidden = false;
+    document.body.classList.add("kanji-open");
+});
+
+// Close Kanji popup
+kanjiClose.addEventListener("click", function () {
+    kanjiPopup.hidden = true;
+    document.body.classList.remove("kanji-open");
+});
+
+
+
+// N5 Kanji data - Lesson 1
+const n5Kanji = [
+    {
+        character: "一",
+        meaning: "One",
+        onyomi: ["イチ"],
+        kunyomi: ["ひと(つ)"],
+        examples: [
+            { japanese: "一年", reading: "いちねん", meaning: "One year" },
+            { japanese: "一つ", reading: "ひとつ", meaning: "One thing" }
+        ],
+
+       strokePaths: [
+    "M11,54.25c3.19,0.62,6.25,0.75,9.73,0.5c20.64-1.5,50.39-5.12,68.58-5.24c3.6-0.02,5.77,0.24,7.57,0.49"
+],
+
+    },
+    {
+        character: "二",
+        meaning: "Two",
+        onyomi: ["ニ"],
+        kunyomi: ["ふた(つ)"],
+        examples: [
+            { japanese: "二年", reading: "にねん", meaning: "Two years" },
+            { japanese: "二つ", reading: "ふたつ", meaning: "Two things" }
+        ],
+
+strokePaths: [
+    "M25.25,32.4c1.77,0.37,4.78,0.56,6.55,0.37c10.82-1.15,28.82-3.4,41.24-3.76c2.95-0.09,4.73,0.18,6.21,0.36",
+    "M12,80.75c2.37,0.5,6.73,0.67,9.09,0.5c23.79-1.75,45.04-4.12,67.49-4.74c3.95-0.11,6.32,0.24,8.3,0.49"
+],
+    },
+    {
+        character: "三",
+        meaning: "Three",
+        onyomi: ["サン"],
+        kunyomi: ["みっ(つ)"],
+        examples: [
+            { japanese: "三人", reading: "さんにん", meaning: "Three people" },
+            { japanese: "三つ", reading: "みっつ", meaning: "Three things" }
+        ],
+
+strokePaths: [
+    "M27.5,23.65c3.09,0.73,6.29,0.36,9.4,0.06c10.2-1,27-2.94,38.97-3.57c3.06-0.16,6.09-0.2,9.14,0.23",
+    "M28.75,55.14c3.13,0.76,6.46,0.43,9.64,0.2c10.03-0.72,23.97-2.63,34.73-3.12c2.7-0.12,5.45-0.16,8.13,0.3",
+    "M13,87.83c3.94,1.01,7.72,0.96,11.75,0.72c18.41-1.07,41.27-3.39,61.12-4.07c3.63-0.13,7.2-0.1,10.75,0.78"
+],
+    },
+    {
+        character: "四",
+        meaning: "Four",
+        onyomi: ["シ"],
+        kunyomi: ["よん", "よっ(つ)"],
+        examples: [
+            { japanese: "四月", reading: "しがつ", meaning: "April" },
+            { japanese: "四つ", reading: "よっつ", meaning: "Four things" }
+        ],
+strokePaths: [
+    "M14.5,31.48c1.51,1.51,2.25,3.27,2.53,5.2c1.14,7.9,2.61,25.18,4.39,40.83c0.29,2.55,0.34,3.81,0.64,6.24",
+    "M17.85,34.04c21.65-1.92,51.52-3.92,67.82-4.3c4.85-0.11,6.31,2.62,6.04,5.38c-0.9,9.02-4.17,28.29-6.41,39.62c-0.49,2.49-0.94,4.6-1.3,6.13",
+    "M40.5,36c0.08,0.64,0.12,1.65-0.16,2.57c-2.22,7.3-5.1,14.55-13.35,22.68",
+    "M59.75,34.25c0.8,1.05,1.44,2.29,1.49,3.92c0.11,3.62,0.05,7.05,0.05,9.89c0,6.94,0.71,7.54,9.47,7.54c4.99,0,8.86-0.72,10.25-1.72",
+    "M22.73,79.32c13.77-0.57,43.64-1.8,61.18-2.08"
+],
+    },
+    {
+        character: "五",
+        meaning: "Five",
+        onyomi: ["ゴ"],
+        kunyomi: ["いつ(つ)"],
+        examples: [
+            { japanese: "五分", reading: "ごふん", meaning: "Five minutes" },
+            { japanese: "五つ", reading: "いつつ", meaning: "Five things" }
+        ],
+strokePaths: [
+    "M31.75,23.15c2.8,0.67,5.54,0.42,8.36,0.12c9.3-0.99,22.18-2.4,34.14-3.21c2.49-0.17,5.04-0.33,7.5,0.2",
+    "M55.75,25.25c0.62,1.25,1.02,3.01,0.5,5c-3.12,11.88-14,44.12-19.75,59",
+    "M25.5,55.25c2.07,1.24,4.73,1.03,7,0.81c15.49-1.45,29.89-3.03,42.25-4.06c3-0.25,4.25,1.75,3.5,3.75c-2.24,5.96-6,20.75-7.75,31.5",
+    "M11.25,90.5c3.04,0.81,6.52,0.63,9.63,0.41c15.71-1.1,43.9-2.8,67.75-3.8c3.41-0.14,6.9-0.4,10.25,0.39"
+],
+    },
+    {
+        character: "六",
+        meaning: "Six",
+        onyomi: ["ロク"],
+        kunyomi: ["むっ(つ)"],
+        examples: [
+            { japanese: "六時", reading: "ろくじ", meaning: "Six o'clock" },
+            { japanese: "六つ", reading: "むっつ", meaning: "Six things" }
+        ],
+strokePaths: [
+    "M51.87,17.5c1.78,1.78,2.71,3.48,2.71,6.5c0,6.46,0.12,9.16,0.12,14.35",
+    "M13.5,42.13c3.27,0.74,7.11,0.89,9.93,0.64c21.56-1.9,41.78-5.02,61.41-5.47c4.8-0.11,7.49,0.31,11.06,1.07",
+    "M38.11,58.6c0.51,1.37,0.42,3.67-0.49,5.29C33.38,71.38,24,82.38,15.41,88.75",
+    "M70.16,59.92c9.96,8.61,18.18,18.54,23.16,28.99"
+],
+    },
+    {
+        character: "七",
+        meaning: "Seven",
+        onyomi: ["シチ"],
+        kunyomi: ["なな", "なな(つ)"],
+        examples: [
+            { japanese: "七時", reading: "しちじ", meaning: "Seven o'clock" },
+            { japanese: "七つ", reading: "ななつ", meaning: "Seven things" }
+        ],
+strokePaths: [
+    "M15.5,51.75c1.82,0.5,4.38,0.88,6.96,0.5c16.91-2.45,50.92-8.12,64.44-8.74c3.02-0.14,4.84,0.24,6.35,0.49",
+    "M43,20c1.38,1.38,2.15,3.25,2.15,5.26C45.15,29.5,45,71.84,45,76c0,10.5,2.25,12.25,20.25,12.25c18.75,0,20-3.75,20-2.75"
+],
+    },
+    {
+        character: "八",
+        meaning: "Eight",
+        onyomi: ["ハチ"],
+        kunyomi: ["やっ(つ)"],
+        examples: [
+            { japanese: "八月", reading: "はちがつ", meaning: "August" },
+            { japanese: "八つ", reading: "やっつ", meaning: "Eight things" }
+        ],
+strokePaths: [
+    "M37.22,45c0.28,1.5,0.2,3.21-0.86,5.48c-4.23,9.02-11.48,20.4-24.1,32.02",
+    "M48,27.25c9.38,0.25,21.12,30,37.27,45.72c3.79,3.69,6.73,5.66,9.98,7.03"
+],
+    },
+    {
+        character: "九",
+        meaning: "Nine",
+        onyomi: ["キュウ", "ク"],
+        kunyomi: ["ここの(つ)"],
+        examples: [
+            { japanese: "九時", reading: "くじ", meaning: "Nine o'clock" },
+            { japanese: "九つ", reading: "ここのつ", meaning: "Nine things" }
+        ],
+strokePaths: [
+    "M41.88,14.38c1,1.38,1.5,3.25,1.5,5.12c0,40.13-9.12,57.5-28.5,68.75",
+    "M13.5,45.75c2.88,0.85,5.78,0.05,8.58-0.66c8.47-2.14,39.88-9.79,40.92-9.84c2.5-0.12,4.75,0.5,4.25,4.75c-0.5,4.25-5.5,20.75-7,32.5c-2.23,17.46,2,19.37,18.21,19.37c13.79,0,19.01-1.07,19.27-10.12"
+],
+    },
+    {
+        character: "十",
+        meaning: "Ten",
+        onyomi: ["ジュウ"],
+        kunyomi: ["とお"],
+        examples: [
+            { japanese: "十月", reading: "じゅうがつ", meaning: "October" },
+            { japanese: "十", reading: "とお", meaning: "Ten" }
+        ],
+ strokePaths: [
+    "M11.88,50.98c3.18,0.89,6.62,0.61,9.87,0.35c19.92-1.58,45.23-4.76,63.38-5.82c3.85-0.23,7.23-0.07,11,0.56",
+    "M52.22,11.63c1.4,1.4,2.2,3.96,2.2,6.26c0,1.13-0.03,51.22-0.19,73.41c-0.03,3.96-0.06,6.83-0.08,8.08"
+]
+    }
+];
+
+
+
+
+
+// Display a kanji
+function showKanji(index) {
+
+    const kanji = n5Kanji[index];
+
+    document.getElementById("kanji-card-number").textContent =
+        `Kanji ${index + 1}`;
+
+    // Display the animated kanji
+    renderKanjiAnimation(kanji);
+
+    document.getElementById("kanji-meaning").textContent =
+        kanji.meaning;
+
+    document.getElementById("kanji-onyomi").textContent =
+        kanji.onyomi.join("、");
+
+    document.getElementById("kanji-kunyomi").textContent =
+        kanji.kunyomi.join("、");
+
+    document.getElementById("kanji-examples").innerHTML =
+        kanji.examples.map(example => `
+            <div class="kanji-example">
+                <h3>${example.japanese}</h3>
+                <p>${example.reading}</p>
+                <p>${example.meaning}</p>
+            </div>
+        `).join("");
+}
+
+
+// Draw and animate the kanji
+function renderKanjiAnimation(kanji) {
+
+    const characterContainer =
+        document.getElementById("kanji-character");
+
+    const paths = kanji.strokePaths || [];
+
+    characterContainer.innerHTML = `
+        <svg viewBox="0 0 109 109"
+             class="animated-kanji"
+             xmlns="http://www.w3.org/2000/svg">
+
+            ${paths.map((path, index) => `
+                <path
+                    d="${path}"
+                    pathLength="1"
+                    class="kanji-stroke"
+                    style="animation-delay: ${index * 0.7}s;"
+                />
+            `).join("")}
+
+        </svg>
+    `;
+}
+
+
+// Replay animation when clicking the large kanji
+document.getElementById("kanji-character")
+    .addEventListener("click", function () {
+
+        renderKanjiAnimation(
+            n5Kanji[currentKanjiIndex]
+        );
+
+    });
+
+
+// Track the currently displayed kanji
+let currentKanjiIndex = 0;
+
+// Previous and Next buttons
+const kanjiPrevious = document.getElementById("kanji-previous");
+const kanjiNext = document.getElementById("kanji-next");
+
+// Update the kanji and button states
+function updateKanji() {
+    showKanji(currentKanjiIndex);
+
+    kanjiPrevious.disabled = currentKanjiIndex === 0;
+    kanjiNext.disabled = currentKanjiIndex === n5Kanji.length - 1;
+
+    // Scroll the popup back to the top
+    kanjiPopup.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Next button
+kanjiNext.addEventListener("click", function () {
+    if (currentKanjiIndex < n5Kanji.length - 1) {
+        currentKanjiIndex++;
+        updateKanji();
+    }
+});
+
+// Previous button
+kanjiPrevious.addEventListener("click", function () {
+    if (currentKanjiIndex > 0) {
+        currentKanjiIndex--;
+        updateKanji();
+    }
 });
 
 

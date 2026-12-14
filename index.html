@@ -221,10 +221,6 @@
 
 </div>
 
-</div>
-
-
-
         <!-- Katakana learning section -->
         <section id="katakana-learning" class="learning-section">
 
@@ -283,9 +279,61 @@
             <p>Advanced</p>
         </div>
 
+    </div> 
+
+
+<!-- N5 lesson selection -->
+<div id="n5-lessons" class="kanji-lesson-container" hidden>
+
+    <h3>N5 Lessons</h3>
+    <p>Choose a lesson to start learning!</p>
+
+    <div class="kanji-lesson" id="n5-lesson-1">
+        <h3>Lesson 1</h3>
+        <p>Kanji 1–10</p>
     </div>
 
+</div>
+
+
 </section>
+
+   
+<!-- Kanji lesson popup -->
+<div id="kanji-popup" hidden>
+
+    <div class="vocabulary-popup-header">
+        <h2 id="kanji-popup-title">N5 – Lesson 1</h2>
+        <button id="kanji-close">×</button>
+    </div>
+
+    <p id="kanji-card-number"></p>
+
+    <div id="kanji-flashcard">
+
+        <h1 id="kanji-character"></h1>
+
+        <h3>Meaning</h3>
+        <p id="kanji-meaning"></p>
+
+        <h3>On'yomi (音読み)</h3>
+        <div id="kanji-onyomi"></div>
+
+        <h3>Kun'yomi (訓読み)</h3>
+        <div id="kanji-kunyomi"></div>
+
+        <h3>Examples</h3>
+        <div id="kanji-examples"></div>
+
+    </div>
+
+    <div class="vocabulary-card-controls">
+        <button id="kanji-previous">Previous</button>
+        <button id="kanji-next">Next</button>
+    </div>
+
+</div>
+
 
 
         <div id="hiragana-practice" hidden>

@@ -892,3 +892,191 @@ body.kanji-open::before {
         opacity: 1;
     }
 }
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+
+    /* General */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Navigation */
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+        padding: 0;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    /* Homepage */
+    #home {
+        padding: 50px 15px;
+    }
+
+    #home h2 {
+        font-size: 28px;
+    }
+
+    #home p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    /* Sections */
+    .learning-section {
+        padding: 35px 12px;
+    }
+
+    #categories {
+        padding: 30px 12px;
+    }
+
+    /* Category cards */
+    .category-container {
+        gap: 15px;
+    }
+
+    .category-card {
+        width: calc(50% - 10px);
+        padding: 18px 12px;
+    }
+
+    /* Character cards */
+    .character-row {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .character-card {
+        width: 95px;
+        height: 125px;
+    }
+
+    .character-card-front h3 {
+        font-size: 34px;
+    }
+
+    .character-group-title {
+        font-size: 19px;
+        padding-left: 5px;
+    }
+
+    /* Vocabulary */
+    .vocabulary-container {
+        gap: 15px;
+        margin: 25px auto;
+    }
+
+    .vocabulary-pack {
+        width: calc(50% - 10px);
+        padding: 20px 12px;
+    }
+
+    /* Popups */
+    #hiragana-practice,
+    #katakana-practice,
+    #vocabulary-popup,
+    #vocabulary-practice-popup,
+    #kanji-popup {
+        width: calc(100% - 24px);
+        max-height: 90vh;
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    /* Practice cards */
+    .practice-card {
+        width: 170px;
+        height: 170px;
+    }
+
+    /* Vocabulary flashcards */
+    #vocabulary-flashcard {
+        padding: 25px 12px;
+        min-height: 150px;
+    }
+
+    .vocabulary-card-controls {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .vocabulary-card-controls button {
+        padding: 10px 15px;
+    }
+
+    /* Kanji levels */
+    .kanji-level-container {
+        gap: 12px;
+        padding: 0 5px;
+    }
+
+    .kanji-level {
+        padding: 18px 10px;
+    }
+
+    .kanji-level h3 {
+        font-size: 21px;
+    }
+
+    /* Kanji popup */
+    #kanji-character {
+        width: 135px;
+        height: 135px;
+    }
+
+    .animated-kanji {
+        width: 130px;
+        height: 130px;
+    }
+
+    #kanji-examples {
+        grid-template-columns: 1fr;
+    }
+
+    /* Buttons */
+    button {
+        max-width: 100%;
+        font-size: 14px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+
+    .category-card,
+    .vocabulary-pack {
+        width: 100%;
+    }
+
+    .character-card {
+        width: 85px;
+        height: 115px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+}

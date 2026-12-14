@@ -970,6 +970,22 @@ body.kanji-open::before {
         height: 125px;
     }
 
+        /* Smaller text on flipped character cards */
+    .character-card-back {
+        padding: 6px;
+        gap: 5px;
+    }
+
+    .character-card-back h3 {
+        font-size: 22px;
+    }
+
+    .character-card-back p {
+        font-size: 10px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
     .character-card-front h3 {
         font-size: 34px;
     }
